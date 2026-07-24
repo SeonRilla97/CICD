@@ -1,0 +1,23 @@
+[Unit]
+Description=Commerce API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=commerce-api
+Group=commerce-api
+WorkingDirectory=/opt/commerce-api
+ExecStart=/usr/bin/java -jar /opt/commerce-api/commerce-api.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+Environment=SPRING_PROFILES_ACTIVE=prod
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
